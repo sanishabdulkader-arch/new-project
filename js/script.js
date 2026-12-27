@@ -293,8 +293,8 @@ $(document).ready(function () {
 
         const ctx = canvas.getContext('2d');
         const particles = [];
-        const particleCount = 45;
-        const maxDistance = 135;
+        const particleCount = 28;
+        const maxDistance = 130;
 
         function resizeCanvas() {
             canvas.width = window.innerWidth;
@@ -321,12 +321,14 @@ $(document).ready(function () {
 
         const cycleMs = 12000; // 12s smooth Red -> Blue -> Red cycle
         const rootStyle = document.documentElement.style;
+        let lastCssSync = 0;
 
         function animate() {
             ctx.clearRect(0, 0, canvas.width, canvas.height);
 
             // Smoothly oscillate between 0 (red) and 1 (blue) using shared wall-clock time
-            const elapsed = Date.now() % cycleMs;
+            const now = Date.now();
+            const elapsed = now % cycleMs;
             const blend = 0.5 - 0.5 * Math.cos((elapsed / cycleMs) * Math.PI * 2);
 
             // Interpolate from Crimson Red (220, 38, 38) to Royal Blue (37, 99, 235)
@@ -334,9 +336,12 @@ $(document).ready(function () {
             const g = Math.round(38 + (99 - 38) * blend);
             const b = Math.round(38 + (235 - 38) * blend);
 
-            // Sync all CSS borders, header, progress bar, and orbs to the exact same color
-            rootStyle.setProperty('--theme-blend', blend.toFixed(4));
-            rootStyle.setProperty('--theme-rgb', r + ', ' + g + ', ' + b);
+            // Throttle CSS variable updates to ~8x/sec to prevent full-page 60fps style recalc lag
+            if (now - lastCssSync >= 120) {
+                lastCssSync = now;
+                rootStyle.setProperty('--theme-blend', blend.toFixed(3));
+                rootStyle.setProperty('--theme-rgb', r + ', ' + g + ', ' + b);
+            }
 
             for (let i = 0; i < particles.length; i++) {
                 const p = particles[i];
