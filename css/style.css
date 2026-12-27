@@ -327,7 +327,7 @@ input[type="file"]:hover {
 }
 
 input[type="file"]::file-selector-button {
-    background: linear-gradient(135deg, var(--primary), var(--accent));
+    background-color: #64748b;
     color: #ffffff;
     border: none;
     border-radius: 7px;
@@ -336,11 +336,11 @@ input[type="file"]::file-selector-button {
     font-weight: 600;
     font-size: 0.85rem;
     cursor: pointer;
-    transition: opacity var(--transition), transform 0.15s ease;
+    transition: background-color var(--transition), transform 0.15s ease;
 }
 
 input[type="file"]::file-selector-button:hover {
-    opacity: 0.92;
+    background-color: #475569;
     transform: translateY(-1px);
 }
 
@@ -516,7 +516,7 @@ input[type="file"]::file-selector-button:hover {
 
 .btn:hover:not(:disabled) {
     transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba(220, 38, 38, 0.32);
+    box-shadow: 0 8px 20px rgba(22, 163, 74, 0.32);
 }
 
 .btn:active:not(:disabled) {
@@ -529,27 +529,8 @@ input[type="file"]::file-selector-button:hover {
 }
 
 .btn-primary {
-    background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+    background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
     color: #ffffff;
-}
-
-.btn-primary::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
-    opacity: 0;
-    animation: redToBlueFade 12s ease-in-out infinite;
-    z-index: 0;
-}
-
-.btn-primary span,
-.btn-primary {
-    isolation: isolate;
-}
-
-.btn-primary::before {
-    z-index: -1;
 }
 
 .btn-primary::after {
