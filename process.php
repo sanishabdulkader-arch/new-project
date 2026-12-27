@@ -6,6 +6,7 @@
  */
 
 // Always return JSON so jQuery AJAX can parse the response cleanly
+ini_set('display_errors', '0');
 header('Content-Type: application/json; charset=UTF-8');
 
 // Only allow POST requests
@@ -148,15 +149,19 @@ if (!isset($_FILES['photo']) || $_FILES['photo']['error'] === UPLOAD_ERR_NO_FILE
     if ($fileSize <= 0 || $fileSize > $maxFileSize) {
         $errors['photo'] = 'Photo size must be 2 MB or less.';
     } else {
-        // Check the real file type using finfo (inspects file bytes, not just extension)
-        $finfo    = finfo_open(FILEINFO_MIME_TYPE);
-        $realMime = $finfo ? finfo_file($finfo, $tmpPath) : '';
-        if ($finfo) {
-            finfo_close($finfo);
+// Check the real file type using finfo if available, otherwise rely on getimagesize()
+        $imageInfo = @getimagesize($tmpPath);
+        $realMime  = '';
+        if (function_exists('finfo_open')) {
+            $finfo    = finfo_open(FILEINFO_MIME_TYPE);
+            $realMime = $finfo ? finfo_file($finfo, $tmpPath) : '';
+            if ($finfo) {
+                finfo_close($finfo);
+            }
+        } elseif ($imageInfo !== false && isset($imageInfo['mime'])) {
+            $realMime = $imageInfo['mime'];
         }
 
-        // Also verify with getimagesize() that it is a genuine image
-        $imageInfo = @getimagesize($tmpPath);
         $allowedMimes = ['image/jpeg', 'image/png'];
 
         if (!in_array($realMime, $allowedMimes, true) || $imageInfo === false) {
