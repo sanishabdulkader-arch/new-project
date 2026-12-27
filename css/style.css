@@ -119,7 +119,7 @@ body::after {
     z-index: 0;
 }
 
-.card-header > * {
+.card-header>* {
     position: relative;
     z-index: 1;
 }
@@ -254,17 +254,49 @@ body::after {
 }
 
 /* Staggered entrance for form groups */
-.form-group:nth-child(1) { animation-delay: 0.04s; }
-.form-group:nth-child(2) { animation-delay: 0.08s; }
-.form-group:nth-child(3) { animation-delay: 0.12s; }
-.form-group:nth-child(4) { animation-delay: 0.16s; }
-.form-group:nth-child(5) { animation-delay: 0.20s; }
-.form-group:nth-child(6) { animation-delay: 0.24s; }
-.form-group:nth-child(7) { animation-delay: 0.28s; }
-.form-group:nth-child(8) { animation-delay: 0.32s; }
-.form-group:nth-child(9) { animation-delay: 0.36s; }
-.form-group:nth-child(10) { animation-delay: 0.40s; }
-.form-group:nth-child(11) { animation-delay: 0.44s; }
+.form-group:nth-child(1) {
+    animation-delay: 0.04s;
+}
+
+.form-group:nth-child(2) {
+    animation-delay: 0.08s;
+}
+
+.form-group:nth-child(3) {
+    animation-delay: 0.12s;
+}
+
+.form-group:nth-child(4) {
+    animation-delay: 0.16s;
+}
+
+.form-group:nth-child(5) {
+    animation-delay: 0.20s;
+}
+
+.form-group:nth-child(6) {
+    animation-delay: 0.24s;
+}
+
+.form-group:nth-child(7) {
+    animation-delay: 0.28s;
+}
+
+.form-group:nth-child(8) {
+    animation-delay: 0.32s;
+}
+
+.form-group:nth-child(9) {
+    animation-delay: 0.36s;
+}
+
+.form-group:nth-child(10) {
+    animation-delay: 0.40s;
+}
+
+.form-group:nth-child(11) {
+    animation-delay: 0.44s;
+}
 
 .form-group.full-width {
     grid-column: 1 / -1;
@@ -628,8 +660,9 @@ input[type="file"]::-webkit-file-upload-button:hover {
 .ref-code {
     font-family: monospace;
     font-weight: 700;
-    color: var(--primary);
-    background-color: var(--primary-soft);
+    color: #16a34a;
+    background-color: #f0fdf4;
+    border: 1px solid #86efac;
     padding: 0.2rem 0.5rem;
     border-radius: 5px;
 }
@@ -710,26 +743,44 @@ input[type="file"]::-webkit-file-upload-button:hover {
     from {
         transform: translate(0, 0) scale(1);
     }
+
     to {
         transform: translate(35px, 25px) scale(1.08);
     }
 }
 
 @keyframes headerShimmer {
-    0%, 100% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
+
+    0%,
+    100% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
 }
 
 @keyframes redToBlueFade {
-    0%, 100% { opacity: 0; }
-    50% { opacity: 1; }
+
+    0%,
+    100% {
+        opacity: 0;
+    }
+
+    50% {
+        opacity: 1;
+    }
 }
 
 @keyframes redToBlueBtn {
-    0%, 100% {
+
+    0%,
+    100% {
         background-color: #dc2626;
         box-shadow: 0 4px 14px rgba(220, 38, 38, 0.3);
     }
+
     50% {
         background-color: #2563eb;
         box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3);
@@ -737,20 +788,37 @@ input[type="file"]::-webkit-file-upload-button:hover {
 }
 
 @keyframes redBlueOrb {
-    0%, 100% { opacity: 0.45; }
-    50% { opacity: 0.15; }
+
+    0%,
+    100% {
+        opacity: 0.45;
+    }
+
+    50% {
+        opacity: 0.15;
+    }
 }
 
 @keyframes blueRedOrb {
-    0%, 100% { opacity: 0.15; }
-    50% { opacity: 0.48; }
+
+    0%,
+    100% {
+        opacity: 0.15;
+    }
+
+    50% {
+        opacity: 0.48;
+    }
 }
 
 @keyframes redBlueBorder {
-    0%, 100% {
+
+    0%,
+    100% {
         border-color: #dc2626;
         box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.16);
     }
+
     50% {
         border-color: #2563eb;
         box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.16);
@@ -758,12 +826,15 @@ input[type="file"]::-webkit-file-upload-button:hover {
 }
 
 @keyframes redBlueOption {
-    0%, 100% {
+
+    0%,
+    100% {
         border-color: #dc2626;
         background-color: #fef2f2;
         color: #991b1b;
         box-shadow: 0 2px 8px rgba(220, 38, 38, 0.16);
     }
+
     50% {
         border-color: #2563eb;
         background-color: #eff6ff;
@@ -773,10 +844,13 @@ input[type="file"]::-webkit-file-upload-button:hover {
 }
 
 @keyframes redBlueDeclaration {
-    0%, 100% {
+
+    0%,
+    100% {
         border-color: #dc2626;
         background-color: #fef2f2;
     }
+
     50% {
         border-color: #2563eb;
         background-color: #eff6ff;
@@ -788,6 +862,7 @@ input[type="file"]::-webkit-file-upload-button:hover {
         opacity: 0;
         transform: translateY(20px) scale(0.985);
     }
+
     to {
         opacity: 1;
         transform: translateY(0) scale(1);
@@ -799,6 +874,7 @@ input[type="file"]::-webkit-file-upload-button:hover {
         opacity: 0;
         transform: translateY(8px);
     }
+
     to {
         opacity: 1;
         transform: translateY(0);
@@ -810,6 +886,7 @@ input[type="file"]::-webkit-file-upload-button:hover {
         opacity: 0;
         transform: translateY(12px) scale(0.985);
     }
+
     to {
         opacity: 1;
         transform: translateY(0) scale(1);
@@ -821,6 +898,7 @@ input[type="file"]::-webkit-file-upload-button:hover {
         opacity: 0;
         transform: scale(0.4) rotate(-12deg);
     }
+
     to {
         opacity: 1;
         transform: scale(1) rotate(0deg);
@@ -832,6 +910,7 @@ input[type="file"]::-webkit-file-upload-button:hover {
         opacity: 0;
         transform: translateY(-6px);
     }
+
     to {
         opacity: 1;
         transform: translateY(0);
@@ -839,13 +918,24 @@ input[type="file"]::-webkit-file-upload-button:hover {
 }
 
 @keyframes gentleShake {
-    0%, 100% { transform: translateX(0); }
-    25% { transform: translateX(-5px); }
-    75% { transform: translateX(5px); }
+
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-5px);
+    }
+
+    75% {
+        transform: translateX(5px);
+    }
 }
 
 /* Respect user's reduced-motion preference */
 @media (prefers-reduced-motion: reduce) {
+
     *,
     *::before,
     *::after {
