@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Online Student Registration Form</title>
     <!-- Custom Stylesheet (cache-busted) -->
-    <link rel="stylesheet" href="css/style.css?v=4">
+    <link rel="stylesheet" href="css/style.css?v=5">
     <!-- jQuery 3.7.1 from official CDN -->
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"
             integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo="
@@ -192,6 +192,6 @@
     </main>
 
     <!-- Custom jQuery Validation and AJAX Script (cache-busted) -->
-    <script src="js/script.js?v=4"></script>
+    <script src="js/script.js?v=5"></script></script>
 </body>
 </html>
