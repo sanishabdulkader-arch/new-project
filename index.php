@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Online Student Registration Form</title>
-    <!-- Custom Stylesheet -->
-    <link rel="stylesheet" href="css/style.css">
+    <!-- Custom Stylesheet (cache-busted) -->
+    <link rel="stylesheet" href="css/style.css?v=3">
     <!-- jQuery 3.7.1 from official CDN -->
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"
             integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo="
@@ -44,7 +44,7 @@
                     <!-- Full Name -->
                     <div class="form-group full-width">
                         <label for="full_name">Full Name <span class="required-mark" aria-hidden="true">*</span></label>
-                        <input type="text" id="full_name" name="full_name" placeholder="e.g., Abdul Kader Sanish" autocomplete="name" required>
+                        <input type="text" id="full_name" name="full_name" placeholder="e.g., Aarav Sharma" autocomplete="name" required>
                         <span class="error-message" id="error-full_name" role="alert"></span>
                     </div>
 
@@ -191,7 +191,7 @@
         </section>
     </main>
 
-    <!-- Custom jQuery Validation and AJAX Script -->
-    <script src="js/script.js"></script>
+    <!-- Custom jQuery Validation and AJAX Script (cache-busted) -->
+    <script src="js/script.js?v=3"></script>
 </body>
 </html>
