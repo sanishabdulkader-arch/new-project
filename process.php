@@ -7,6 +7,7 @@
 
 // Always return JSON so jQuery AJAX can parse the response cleanly
 ini_set('display_errors', '0');
+date_default_timezone_set('Asia/Kolkata');
 header('Content-Type: application/json; charset=UTF-8');
 
 // Only allow POST requests
@@ -185,9 +186,9 @@ if (!empty($errors)) {
     exit;
 }
 
-// Generate a unique reference number and current timestamp
+// Generate a unique reference number and current timestamp (e.g., 27 Dec 2026, 10:41 pm)
 $referenceNumber = 'REG-' . date('Ymd') . '-' . strtoupper(bin2hex(random_bytes(3)));
-$submittedAt     = date('d M Y, h:i:s A');
+$submittedAt     = date('d M Y, g:i a');
 
 // Escape all user-provided values before inserting into HTML
 $safeName     = escapeHtml($fullName);
