@@ -307,6 +307,7 @@ textarea:focus {
     outline: none;
     border-color: var(--primary);
     box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.16);
+    animation: redBlueBorder 12s ease-in-out infinite;
 }
 
 /* Styled File Input + Live Preview */
@@ -457,6 +458,7 @@ input[type="file"]::-webkit-file-upload-button:hover {
     color: var(--primary-dark);
     box-shadow: 0 2px 8px rgba(220, 38, 38, 0.16);
     transform: scale(1.02);
+    animation: redBlueOption 12s ease-in-out infinite;
 }
 
 .option-label input {
@@ -485,6 +487,7 @@ input[type="file"]::-webkit-file-upload-button:hover {
 .declaration-label:has(input:checked) {
     border-color: var(--primary);
     background-color: var(--primary-soft);
+    animation: redBlueDeclaration 12s ease-in-out infinite;
 }
 
 .declaration-label input[type="checkbox"] {
@@ -741,6 +744,43 @@ input[type="file"]::-webkit-file-upload-button:hover {
 @keyframes blueRedOrb {
     0%, 100% { opacity: 0.15; }
     50% { opacity: 0.48; }
+}
+
+@keyframes redBlueBorder {
+    0%, 100% {
+        border-color: #dc2626;
+        box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.16);
+    }
+    50% {
+        border-color: #2563eb;
+        box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.16);
+    }
+}
+
+@keyframes redBlueOption {
+    0%, 100% {
+        border-color: #dc2626;
+        background-color: #fef2f2;
+        color: #991b1b;
+        box-shadow: 0 2px 8px rgba(220, 38, 38, 0.16);
+    }
+    50% {
+        border-color: #2563eb;
+        background-color: #eff6ff;
+        color: #1e40af;
+        box-shadow: 0 2px 8px rgba(37, 99, 235, 0.16);
+    }
+}
+
+@keyframes redBlueDeclaration {
+    0%, 100% {
+        border-color: #dc2626;
+        background-color: #fef2f2;
+    }
+    50% {
+        border-color: #2563eb;
+        background-color: #eff6ff;
+    }
 }
 
 @keyframes cardEnter {
