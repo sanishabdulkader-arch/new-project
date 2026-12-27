@@ -57,7 +57,8 @@ body::before {
     background: radial-gradient(circle, #dc2626, transparent 70%);
     top: -90px;
     left: -90px;
-    animation: floatOrb 12s ease-in-out infinite alternate, redBlueOrb 12s ease-in-out infinite;
+    opacity: calc(0.45 - 0.3 * var(--theme-blend, 0));
+    animation: floatOrb 12s ease-in-out infinite alternate;
 }
 
 body::after {
@@ -66,7 +67,8 @@ body::after {
     background: radial-gradient(circle, #2563eb, transparent 70%);
     bottom: -110px;
     right: -90px;
-    animation: floatOrb 15s ease-in-out infinite alternate-reverse, blueRedOrb 12s ease-in-out infinite;
+    opacity: calc(0.15 + 0.33 * var(--theme-blend, 0));
+    animation: floatOrb 15s ease-in-out infinite alternate-reverse;
 }
 
 /* Live Canvas Particle Background */
@@ -111,8 +113,7 @@ body::after {
     position: absolute;
     inset: 0;
     background: linear-gradient(120deg, #09090b 0%, #1e3a8a 55%, #2563eb 100%);
-    opacity: 0;
-    animation: redToBlueFade 12s ease-in-out infinite;
+    opacity: var(--theme-blend, 0);
     z-index: 0;
 }
 
@@ -215,8 +216,7 @@ body::after {
     position: absolute;
     inset: 0;
     background: linear-gradient(90deg, #1e40af, #3b82f6);
-    opacity: 0;
-    animation: redToBlueFade 12s ease-in-out infinite;
+    opacity: var(--theme-blend, 0);
 }
 
 /* Alert Banner */
@@ -305,9 +305,8 @@ input:focus,
 select:focus,
 textarea:focus {
     outline: none;
-    border-color: var(--primary);
-    box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.16);
-    animation: redBlueBorder 12s ease-in-out infinite;
+    border-color: rgb(var(--theme-rgb, 220, 38, 38));
+    box-shadow: 0 0 0 4px rgba(var(--theme-rgb, 220, 38, 38), 0.16);
 }
 
 /* Styled File Input + Live Preview */
@@ -453,16 +452,15 @@ input[type="file"]::-webkit-file-upload-button:hover {
 }
 
 .option-label:has(input:checked) {
-    border-color: var(--primary);
-    background-color: var(--primary-soft);
-    color: var(--primary-dark);
-    box-shadow: 0 2px 8px rgba(220, 38, 38, 0.16);
+    border-color: rgb(var(--theme-rgb, 220, 38, 38));
+    background-color: rgba(var(--theme-rgb, 220, 38, 38), 0.08);
+    color: rgb(var(--theme-rgb, 220, 38, 38));
+    box-shadow: 0 2px 8px rgba(var(--theme-rgb, 220, 38, 38), 0.16);
     transform: scale(1.02);
-    animation: redBlueOption 12s ease-in-out infinite;
 }
 
 .option-label input {
-    accent-color: var(--primary);
+    accent-color: rgb(var(--theme-rgb, 220, 38, 38));
     cursor: pointer;
 }
 
@@ -485,14 +483,13 @@ input[type="file"]::-webkit-file-upload-button:hover {
 }
 
 .declaration-label:has(input:checked) {
-    border-color: var(--primary);
-    background-color: var(--primary-soft);
-    animation: redBlueDeclaration 12s ease-in-out infinite;
+    border-color: rgb(var(--theme-rgb, 220, 38, 38));
+    background-color: rgba(var(--theme-rgb, 220, 38, 38), 0.08);
 }
 
 .declaration-label input[type="checkbox"] {
     margin-top: 0.25rem;
-    accent-color: var(--primary);
+    accent-color: rgb(var(--theme-rgb, 220, 38, 38));
     cursor: pointer;
 }
 
