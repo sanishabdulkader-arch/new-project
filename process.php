@@ -186,9 +186,9 @@ if (!empty($errors)) {
     exit;
 }
 
-// Generate a unique reference number and current timestamp (e.g., 27 Dec 2026, 10:41 pm)
+// Generate a unique reference number and current timestamp (e.g., 27 Dec 2026, 10:45 PM)
 $referenceNumber = 'REG-' . date('Ymd') . '-' . strtoupper(bin2hex(random_bytes(3)));
-$submittedAt     = date('d M Y, g:i a');
+$submittedAt     = date('d M Y, g:i A');
 
 // Escape all user-provided values before inserting into HTML
 $safeName     = escapeHtml($fullName);
