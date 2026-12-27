@@ -322,11 +322,12 @@ input[type="file"] {
 }
 
 input[type="file"]:hover {
-    border-color: var(--primary);
-    background-color: var(--primary-soft);
+    border-color: #64748b;
+    background-color: #f1f5f9;
 }
 
-input[type="file"]::file-selector-button {
+input[type="file"]::file-selector-button,
+input[type="file"]::-webkit-file-upload-button {
     background-color: #64748b;
     color: #ffffff;
     border: none;
@@ -339,7 +340,8 @@ input[type="file"]::file-selector-button {
     transition: background-color var(--transition), transform 0.15s ease;
 }
 
-input[type="file"]::file-selector-button:hover {
+input[type="file"]::file-selector-button:hover,
+input[type="file"]::-webkit-file-upload-button:hover {
     background-color: #475569;
     transform: translateY(-1px);
 }
