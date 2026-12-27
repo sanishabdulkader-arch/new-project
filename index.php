@@ -44,7 +44,7 @@
                     <!-- Full Name -->
                     <div class="form-group full-width">
                         <label for="full_name">Full Name <span class="required-mark" aria-hidden="true">*</span></label>
-                        <input type="text" id="full_name" name="full_name" placeholder="e.g., Aarav Sharma" autocomplete="name" required>
+                        <input type="text" id="full_name" name="full_name" placeholder="e.g., Abdul Kader Sanish" autocomplete="name" required>
                         <span class="error-message" id="error-full_name" role="alert"></span>
                     </div>
 
