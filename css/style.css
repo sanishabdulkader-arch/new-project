@@ -45,9 +45,11 @@ body::after {
     content: "";
     position: fixed;
     border-radius: 50%;
-    filter: blur(80px);
+    filter: blur(50px);
     opacity: 0.45;
     pointer-events: none;
+    will-change: transform, opacity;
+    transition: opacity 0.15s linear;
     z-index: 0;
 }
 
@@ -88,10 +90,9 @@ body::after {
     z-index: 1;
 }
 
-/* Main Card with glass-like crisp elevation */
+/* Main Card with crisp elevation */
 .card {
-    background-color: var(--bg-card);
-    backdrop-filter: blur(12px);
+    background-color: #ffffff;
     border-radius: var(--radius);
     border: 1px solid rgba(255, 255, 255, 0.25);
     box-shadow: 0 25px 60px rgba(2, 6, 23, 0.45), 0 4px 16px rgba(2, 6, 23, 0.2);
@@ -114,6 +115,7 @@ body::after {
     inset: 0;
     background: linear-gradient(120deg, #09090b 0%, #1e3a8a 55%, #2563eb 100%);
     opacity: var(--theme-blend, 0);
+    transition: opacity 0.15s linear;
     z-index: 0;
 }
 
@@ -217,6 +219,7 @@ body::after {
     inset: 0;
     background: linear-gradient(90deg, #1e40af, #3b82f6);
     opacity: var(--theme-blend, 0);
+    transition: opacity 0.15s linear;
 }
 
 /* Alert Banner */
