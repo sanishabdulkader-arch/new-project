@@ -308,8 +308,7 @@ $(document).ready(function () {
                 vx: (Math.random() - 0.5) * 0.6,
                 vy: (Math.random() - 0.5) * 0.6,
                 radius: Math.random() * 2 + 1.2,
-                // Mix of bright crimson and soft ember tones
-                color: Math.random() > 0.35 ? 'rgba(239, 68, 68, 0.75)' : 'rgba(255, 255, 255, 0.45)'
+                isWhite: Math.random() <= 0.3
             };
         }
 
@@ -320,8 +319,20 @@ $(document).ready(function () {
             particles.push(createParticle());
         }
 
-        function animate() {
+        const startTime = performance.now();
+        const cycleMs = 12000; // 12s smooth Red -> Blue -> Red cycle
+
+        function animate(now) {
             ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Smoothly oscillate between 0 (red) and 1 (blue)
+            const elapsed = (now - startTime) % cycleMs;
+            const blend = 0.5 - 0.5 * Math.cos((elapsed / cycleMs) * Math.PI * 2);
+
+            // Interpolate from Crimson Red (239, 68, 68) to Royal Blue (59, 130, 246)
+            const r = Math.round(239 + (59 - 239) * blend);
+            const g = Math.round(68 + (130 - 68) * blend);
+            const b = Math.round(68 + (246 - 68) * blend);
 
             for (let i = 0; i < particles.length; i++) {
                 const p = particles[i];
@@ -335,10 +346,12 @@ $(document).ready(function () {
                 // Draw particle dot
                 ctx.beginPath();
                 ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-                ctx.fillStyle = p.color;
+                ctx.fillStyle = p.isWhite
+                    ? 'rgba(255, 255, 255, 0.45)'
+                    : 'rgba(' + r + ', ' + g + ', ' + b + ', 0.78)';
                 ctx.fill();
 
-                // Connect nearby particles with subtle red lines
+                // Connect nearby particles with animated red-to-blue lines
                 for (let j = i + 1; j < particles.length; j++) {
                     const p2 = particles[j];
                     const dx = p.x - p2.x;
@@ -346,11 +359,11 @@ $(document).ready(function () {
                     const dist = Math.sqrt(dx * dx + dy * dy);
 
                     if (dist < maxDistance) {
-                        const alpha = (1 - dist / maxDistance) * 0.28;
+                        const alpha = (1 - dist / maxDistance) * 0.3;
                         ctx.beginPath();
                         ctx.moveTo(p.x, p.y);
                         ctx.lineTo(p2.x, p2.y);
-                        ctx.strokeStyle = 'rgba(220, 38, 38, ' + alpha.toFixed(3) + ')';
+                        ctx.strokeStyle = 'rgba(' + r + ', ' + g + ', ' + b + ', ' + alpha.toFixed(3) + ')';
                         ctx.lineWidth = 1;
                         ctx.stroke();
                     }
@@ -360,6 +373,6 @@ $(document).ready(function () {
             requestAnimationFrame(animate);
         }
 
-        animate();
+        requestAnimationFrame(animate);
     })();
 });
