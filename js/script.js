@@ -319,20 +319,24 @@ $(document).ready(function () {
             particles.push(createParticle());
         }
 
-        const startTime = performance.now();
         const cycleMs = 12000; // 12s smooth Red -> Blue -> Red cycle
+        const rootStyle = document.documentElement.style;
 
-        function animate(now) {
+        function animate() {
             ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-            // Smoothly oscillate between 0 (red) and 1 (blue)
-            const elapsed = (now - startTime) % cycleMs;
+            // Smoothly oscillate between 0 (red) and 1 (blue) using shared wall-clock time
+            const elapsed = Date.now() % cycleMs;
             const blend = 0.5 - 0.5 * Math.cos((elapsed / cycleMs) * Math.PI * 2);
 
-            // Interpolate from Crimson Red (239, 68, 68) to Royal Blue (59, 130, 246)
-            const r = Math.round(239 + (59 - 239) * blend);
-            const g = Math.round(68 + (130 - 68) * blend);
-            const b = Math.round(68 + (246 - 68) * blend);
+            // Interpolate from Crimson Red (220, 38, 38) to Royal Blue (37, 99, 235)
+            const r = Math.round(220 + (37 - 220) * blend);
+            const g = Math.round(38 + (99 - 38) * blend);
+            const b = Math.round(38 + (235 - 38) * blend);
+
+            // Sync all CSS borders, header, progress bar, and orbs to the exact same color
+            rootStyle.setProperty('--theme-blend', blend.toFixed(4));
+            rootStyle.setProperty('--theme-rgb', r + ', ' + g + ', ' + b);
 
             for (let i = 0; i < particles.length; i++) {
                 const p = particles[i];
