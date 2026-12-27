@@ -26,6 +26,14 @@ function escapeHtml(string $value): string
     return htmlspecialchars($value, ENT_QUOTES, 'UTF-8');
 }
 
+/**
+ * Helper for string length that works even if the mbstring extension is not enabled.
+ */
+function strLength(string $value): int
+{
+    return function_exists('mb_strlen') ? mb_strlen($value, 'UTF-8') : strlen($value);
+}
+
 $errors = [];
 
 // 1. Collect and trim text inputs
@@ -56,7 +64,7 @@ $allowedSkills = ['HTML/CSS', 'JavaScript', 'PHP', 'Python', 'SQL', 'Git'];
 // 2. Validate Full Name
 if ($fullName === '') {
     $errors['full_name'] = 'Full name is required.';
-} elseif (mb_strlen($fullName) < 2 || mb_strlen($fullName) > 100) {
+} elseif (strLength($fullName) < 2 || strLength($fullName) > 100) {
     $errors['full_name'] = 'Full name must be between 2 and 100 characters.';
 }
 
@@ -100,7 +108,7 @@ if ($course === '' || !in_array($course, $allowedCourses, true)) {
 // 8. Validate Address
 if ($address === '') {
     $errors['address'] = 'Address is required.';
-} elseif (mb_strlen($address) < 5) {
+} elseif (strLength($address) < 5) {
     $errors['address'] = 'Please enter a complete address (at least 5 characters).';
 }
 

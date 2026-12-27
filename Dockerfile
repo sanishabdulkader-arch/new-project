@@ -5,7 +5,7 @@ FROM php:8-apache
 ENV PORT=10000
 
 # Allow slightly larger PHP upload limit so process.php can return a clean 2 MB error message
-RUN echo "file_uploads = On\nupload_max_filesize = 4M\npost_max_size = 6M" > /usr/local/etc/php/conf.d/uploads.ini
+RUN printf "file_uploads = On\nupload_max_filesize = 4M\npost_max_size = 6M\n" > /usr/local/etc/php/conf.d/uploads.ini
 
 # Copy application files to Apache document root
 WORKDIR /var/www/html
